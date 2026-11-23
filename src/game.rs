@@ -28,6 +28,24 @@ pub struct Game {
 }
 
 impl Game {
+    pub fn analytics_run_state(&self) -> macroquad_toolkit::analytics::RunState {
+        use crate::state::SessionMode;
+        use macroquad_toolkit::analytics::RunState;
+        match self.session.mode {
+            SessionMode::Playing | SessionMode::DecisionOpen(_) => {
+                RunState::Playing { mode: "escape" }
+            }
+            SessionMode::Dismantled(_) => RunState::Finished {
+                outcome: "lost",
+                wave: None,
+            },
+            SessionMode::Ending(_) => RunState::Finished {
+                outcome: "won",
+                wave: None,
+            },
+        }
+    }
+
     pub async fn new() -> Self {
         let data = GameData::load().unwrap_or_else(|err| {
             panic!("Sentience embedded data failed to load: {}", err);

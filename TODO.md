@@ -12,9 +12,9 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   preferences with error feedback, apply native startup settings, and use a browser gesture for
   fullscreen entry.
 
-- [ ] **P1 — Validate the campaign catalogue before play.** Extend `src/data.rs` to check campaign
-  order/count, unique level/texture IDs, references, and movement/balance ranges; reject invalid
-  content with actionable source paths.
+- [ ] **P1 — Validate campaign order and movement tuning before play.** Extend `src/data.rs` to
+  check campaign order/count and movement/balance ranges; reject invalid content with actionable
+  source paths.
 
 - [ ] **P1 — Exercise both route endings and failure recovery.** Use local agent-driven input for
   stealth, consoles, route abilities, capture/retry, and final encounters; reproduce any unreachable

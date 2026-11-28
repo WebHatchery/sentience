@@ -44,3 +44,25 @@ fn each_level_has_a_map_art_texture() {
         );
     }
 }
+
+#[test]
+fn catalogue_rejects_duplicate_ids_and_missing_map_references() {
+    let mut data = GameData::load().unwrap();
+    data.levels[1].id = data.levels[0].id.clone();
+    let error = data.validate_catalogue_links().unwrap_err();
+    assert!(error.contains("assets/data/levels.json[1].id"));
+    assert!(error.contains("duplicate"));
+
+    let mut data = GameData::load().unwrap();
+    data.texture_manifest[1].key = data.texture_manifest[0].key.clone();
+    let error = data.validate_catalogue_links().unwrap_err();
+    assert!(error.contains("assets/data/texture_manifest.json[1].key"));
+    assert!(error.contains("duplicate"));
+
+    let mut data = GameData::load().unwrap();
+    data.levels[0].id = "missing_map".into();
+    let error = data.validate_catalogue_links().unwrap_err();
+    assert!(error.contains("assets/data/levels.json[0].id"));
+    assert!(error.contains("map_missing_map"));
+    assert!(error.contains("assets/data/texture_manifest.json"));
+}

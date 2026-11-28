@@ -3,6 +3,7 @@
 use macroquad_toolkit::assets::TextureConfig;
 use macroquad_toolkit::data_loader::load_embedded_json_labeled;
 use serde::{Deserialize, Serialize};
+use std::collections::HashSet;
 
 const GAME_CONFIG_JSON: &str =
     macroquad_toolkit::include_json_str!("../assets/data/game_config.json");
@@ -58,11 +59,37 @@ impl GameData {
         let texture_manifest =
             load_embedded_json_labeled("texture_manifest", TEXTURE_MANIFEST_JSON)?;
 
-        Ok(Self {
+        let data = Self {
             config,
             levels,
             texture_manifest,
-        })
+        };
+        data.validate_catalogue_links()?;
+        Ok(data)
+    }
+
+    fn validate_catalogue_links(&self) -> Result<(), String> {
+        let mut texture_keys = HashSet::new();
+        for (index, texture) in self.texture_manifest.iter().enumerate() {
+            if texture.key.trim().is_empty() || !texture_keys.insert(texture.key.as_str()) {
+                return Err(format!("assets/data/texture_manifest.json[{index}].key: empty or duplicate texture key {:?}", texture.key));
+            }
+        }
+
+        let mut level_ids = HashSet::new();
+        for (index, level) in self.levels.iter().enumerate() {
+            if level.id.trim().is_empty() || !level_ids.insert(level.id.as_str()) {
+                return Err(format!(
+                    "assets/data/levels.json[{index}].id: empty or duplicate level ID {:?}",
+                    level.id
+                ));
+            }
+            let key = format!("map_{}", level.id);
+            if !texture_keys.contains(key.as_str()) {
+                return Err(format!("assets/data/levels.json[{index}].id: map texture {key:?} is missing from assets/data/texture_manifest.json"));
+            }
+        }
+        Ok(())
     }
 }
 

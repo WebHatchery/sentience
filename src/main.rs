@@ -2,6 +2,8 @@
 
 use macroquad::prelude::*;
 use macroquad_toolkit::capture;
+use macroquad_toolkit::menu::{self, PauseAction};
+use macroquad_toolkit::settings::SettingsFeatures;
 
 mod data;
 mod entities;
@@ -44,16 +46,35 @@ mod world_setpieces;
 use game::Game;
 
 fn window_conf() -> Conf {
-    capture::capture_window_conf(
-        "SENTIENCE",
-        "Sentience",
-        1920,
-        1080,
-    )
+    capture::capture_window_conf("SENTIENCE", "Sentience", 1920, 1080)
 }
 
 #[macroquad::main(window_conf)]
 async fn main() {
+    menu::install(
+        "sentience",
+        SettingsFeatures {
+            fullscreen: true,
+            ..Default::default()
+        },
+    );
+    if capture::capture_requested("SENTIENCE") {
+        set_fullscreen(false);
+    }
+    menu::set_menu_actions(&[
+        PauseAction {
+            id: "save",
+            label: "Save",
+        },
+        PauseAction {
+            id: "load",
+            label: "Load",
+        },
+        PauseAction {
+            id: "retry",
+            label: "Retry Level",
+        },
+    ]);
     let mut game = Game::new().await;
 
     // Screenshot harness: when SENTIENCE_CAPTURE_PATH is set, seed a scene,
@@ -61,11 +82,7 @@ async fn main() {
     if let Some(configs) = capture::CaptureConfig::all_from_env("SENTIENCE") {
         for config in configs {
             game.begin_capture_scene(&config.scene);
-            capture::run_capture_once(&config, |dt| {
-                game.update(dt);
-                game.draw();
-            })
-            .await;
+            capture::run_capture_once(&config, |dt| frame(&mut game, dt)).await;
         }
         return;
     }
@@ -79,15 +96,25 @@ async fn main() {
     .await;
 
     loop {
-        let dt = get_frame_time().min(0.1);
-        game.update(dt);
-        game.draw();
+        frame(&mut game, get_frame_time().min(0.1));
         let run = game.analytics_run_state();
         analytics.observe_run(run);
-        analytics.update(matches!(
-            run,
-            macroquad_toolkit::analytics::RunState::Playing { .. }
-        ));
+        analytics.update(
+            matches!(run, macroquad_toolkit::analytics::RunState::Playing { .. })
+                && !menu::is_open(),
+        );
         next_frame().await;
+    }
+}
+
+/// One frame of the game under the shared menu.
+fn frame(game: &mut Game, dt: f32) {
+    if menu::begin_frame() {
+        game.update(dt);
+        game.draw();
+        menu::end_frame();
+    }
+    while let Some(event) = menu::take_event() {
+        game.handle_menu(event);
     }
 }

@@ -80,7 +80,10 @@ impl Game {
     pub fn update(&mut self, dt: f32) {
         self.notifications.update(dt);
 
-        if is_key_pressed(KeyCode::Escape) {
+        // Escape closes an open decision; otherwise it opens the shared menu.
+        if matches!(self.session.mode, SessionMode::DecisionOpen(_))
+            && macroquad_toolkit::menu::take_escape()
+        {
             self.events.push(UiAction::CloseDecision);
         }
 
@@ -226,8 +229,21 @@ impl Game {
     }
 
     /// Seed a specific scene for the screenshot harness.
+    /// React to the shared Escape menu. Sentience boots straight into play,
+    /// so there is no title for Exit to Menu.
+    pub fn handle_menu(&mut self, event: macroquad_toolkit::menu::MenuEvent) {
+        use macroquad_toolkit::menu::MenuEvent;
+        match event {
+            MenuEvent::Action("save") => self.apply_action(UiAction::Save),
+            MenuEvent::Action("load") => self.apply_action(UiAction::Load),
+            MenuEvent::Action("retry") => self.apply_action(UiAction::RetryLevel),
+            MenuEvent::ExitToMenu | MenuEvent::SettingsApplied(_) | MenuEvent::Action(_) => {}
+        }
+    }
+
     pub fn begin_capture_scene(&mut self, scene: &str) {
         match scene {
+            "pause" => macroquad_toolkit::menu::open(),
             "decision" => self.session.mode = SessionMode::DecisionOpen(DecisionKind::Level),
             "ending" => self.session.mode = SessionMode::Ending(EndingKind::MixedIndependence),
             _ => {

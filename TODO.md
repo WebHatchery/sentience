@@ -8,9 +8,11 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   keyboard-only movement, jump, crouch, Interface, route ability, and Retry. Add toolkit touch
   controls with correct held/released behaviour and update prompts to name them.
 
-- [ ] **P1 — Add persisted Settings and Fullscreen.** Provide visible entry/return controls, save
-  preferences with error feedback, apply native startup settings, and use a browser gesture for
-  fullscreen entry.
+- [x] **P1 - Add persisted Settings and Fullscreen.** Sentience installs the
+  shared full-window Settings page with fullscreen enabled. During play, Esc
+  opens the pause menu; Settings opens the editor; Apply/Cancel returns to
+  pause, and Resume returns to play. The toolkit persists applied preferences.
+  Sentience has no separate title screen; browser fullscreen was not tested.
 
 - [ ] **P1 — Validate campaign order and movement tuning before play.** Extend `src/data.rs` to
   check campaign order/count and movement/balance ranges; reject invalid content with actionable
@@ -35,11 +37,16 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
 
 ## Desktop resolution
 
-- [ ] **P2 - Verify and fix the actual 1920x1080 client area.** Check the default
-  window with a fresh profile and no size overrides. The reference is 1280x720. Check for a capture override before changing startup behavior.
-  Correct any mismatch while preserving saved choices and smaller viewports.
-  Repeat the hidden capture for `gameplay` at 1920x1080, confirm the PNG
-  dimensions and check Settings, gameplay layout and pointer alignment.
+- [x] **P2 - Verify the default desktop size and Settings page.** A fresh hidden
+  native launch with no size overrides and isolated `LOCALAPPDATA` reports a
+  1904x1022 client inside a 1920x1061 decorated window on a 1920x1080 display.
+  A windowed 1920x1080 client request exceeds the available work area and is
+  clamped; keep the default request and do not force fullscreen or change the
+  display. In the size-matched hidden capture, Macroquad/Win32 report the
+  client as 1904x1022; PNG IHDR is 1888x983 for gameplay and 1904x1022 for
+  pause/Settings. The Settings screenshot shows the full-window page and
+  fullscreen Off. `VirtualUi` maps gameplay pointer input; Settings entry/return
+  is covered by the shared menu tests. No live pointer clicks were injected.
 
 ## UI Simplification
 

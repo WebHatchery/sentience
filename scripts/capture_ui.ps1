@@ -7,11 +7,11 @@
     debug exe and drives it through the env-var capture hook (SENTIENCE_CAPTURE_*)
     provided by macroquad_toolkit::capture in src/main.rs. The boot flow lands
     directly in gameplay at level 0, so "gameplay" needs no extra seeding;
-    "decision" and "ending" force the session into those overlay states.
+    "decision" and "ending" seed overlays; "pause" and "settings" open the shared menu.
 
 .EXAMPLE
     ./scripts/capture_ui.ps1
-    ./scripts/capture_ui.ps1 -Scenes gameplay,decision,ending -Frames 150
+    ./scripts/capture_ui.ps1 -Scenes gameplay,pause,settings
 #>
 param(
     [string[]]$Scenes = @("gameplay", "decision", "ending"),

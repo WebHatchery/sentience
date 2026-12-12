@@ -40,3 +40,44 @@ local builds and agent-driven input; investigation items are not confirmed bugs.
   Correct any mismatch while preserving saved choices and smaller viewports.
   Repeat the hidden capture for `gameplay` at 1920x1080, confirm the PNG
   dimensions and check Settings, gameplay layout and pointer alignment.
+
+## UI Simplification
+
+Use Carriage Run’s Routes screen as a composition reference. Give the current
+choice room, show one selection in depth and leave the artwork exposed.
+On dense views aim to cut roughly half the default facts and seven in ten
+ornaments. Make lighter cuts on sparse views. Preserve the art, palette,
+type, atmosphere, focus cues, danger signals and control sizes.
+
+These are design findings from source and selected snapshots in
+`docs/verification/`. Treat fit and input risks as checks pending live
+reproduction. For each task compare before and after at desktop and minimum
+size, including the embedded browser canvas. Try long translated labels and
+enlarged text. Verify selection, disclosure, dismissal and recovery by touch
+without hover. Reflow before shrinking anything. Leave options alone.
+
+### P1
+
+- [ ] **Stealth and traversal** (`src/ui.rs`, `src/world_render.rs`).
+  Help and Prank totals repeat Moral Load. Remove header counters, asset count,
+  version, slot list and empty status frames from play. Let the sector fill the
+  freed rail. Keep objective, tool readiness, guards and exit lock readable. Check
+  first crate and final core.
+
+- [ ] **System decision** (`src/ui.rs`).
+  The side summary competes with two choice cards. Suppress it and the redundant
+  open-status strip. Align environmental effect, crew response and permanent
+  consequence under each choice. Defer route history. Test Helpful to Gremlin
+  switch, locked choice and cancel.
+
+### P2
+
+- [ ] **Abilities and saves** (`src/ui.rs`, `src/state.rs`).
+  Move cloak and pulse formulas into tapped inspection and remove inactive ability
+  boxes. Keep current route, usable ability and cooldown beside a visible control.
+  Open slots separately. Check missing save and cooldown.
+
+- [ ] **Capture and ending** (`src/ui.rs`).
+  Remove duplicate background phase labels and extra panel backing. Retain capture
+  cause or final narrative beside retry or new session. Defer deaths and run
+  totals. Check long ending and repeated capture.

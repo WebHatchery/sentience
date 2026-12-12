@@ -1,0 +1,4 @@
+
+thread 'main' (18248) panicked at macroquad-toolkit\src\capture.rs:277:33:
+cannot prepare capture surface: capture client resize did not settle: requested 1920x1080, got 1904x1022 after 3 frames; Win32 after 3 frames [hwnd 0x8b0786, style 0x06CF0000, exstyle 0x00040110, outer 1920x1061 at (0,0), client 1904x1022]; resize [target client 1920x1080, outer 1936x1119, flags 0x0616; before [hwnd 0x8b0786, style 0x06CF0000, exstyle 0x00040110, outer 1936x1100 at (0,0), client 1920x1061], immediately after [hwnd 0x8b0786, style 0x06CF0000, exstyle 0x00040110, outer 1936x1119 at (0,0), client 1920x1080]]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -244,6 +244,7 @@ impl Game {
     pub fn begin_capture_scene(&mut self, scene: &str) {
         match scene {
             "pause" => macroquad_toolkit::menu::open(),
+            "settings" => macroquad_toolkit::menu::open_settings(),
             "decision" => self.session.mode = SessionMode::DecisionOpen(DecisionKind::Level),
             "ending" => self.session.mode = SessionMode::Ending(EndingKind::MixedIndependence),
             _ => {
